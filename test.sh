@@ -17,11 +17,11 @@ JAVA_HOME="${SCRIPT_DIR}/jdk"
 LLDB="${SCRIPT_DIR}/build-linux-x86_64/install/bin/lldb"
 chmod +x "${LLDB}"
 
-PYTHON_DIR="${SCRIPT_DIR}/python3.11"
+PYTHON_DIR="${SCRIPT_DIR}/python3.13"
 PYTHON="${PYTHON_DIR}/bin/python3"
 
 # We set PYTHONPATH this way so that Python can execute `import lldb`
-export PYTHONHOME="${SCRIPT_DIR}/python3.11"
+export PYTHONHOME="${SCRIPT_DIR}/python3.13"
 export PYTHONPATH=$("${LLDB}" -P)
 
 "$PYTHON" test.py --android_abi="${ANDROID_ABI}"
