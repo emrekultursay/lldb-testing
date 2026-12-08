@@ -13,7 +13,7 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 CMAKE="${SCRIPT_DIR}/cmake/3.31.6/bin/cmake"
 NINJA="${SCRIPT_DIR}/cmake/3.31.6/bin/ninja"
 ANDROID_NDK_HOME="${SCRIPT_DIR}/ndk/android-ndk-r28c"
-PYTHON_DIR="${SCRIPT_DIR}/python3.11"
+PYTHON_DIR="${SCRIPT_DIR}/python3.13"
 
 CMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE:-Release}"
 
@@ -59,8 +59,8 @@ $CMAKE ../llvm-project/llvm -G Ninja \
   -DCMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE}" \
   -DLLVM_ENABLE_PROJECTS="clang;lldb" \
   -DLLDB_ENABLE_PYTHON=ON \
-  -DPython3_LIBRARIES="${PYTHON_DIR}/lib/libpython3.11.so" \
-  -DPython3_INCLUDE_DIRS="${PYTHON_DIR}/include/python3.11" \
+  -DPython3_LIBRARIES="${PYTHON_DIR}/lib/libpython3.13.so" \
+  -DPython3_INCLUDE_DIRS="${PYTHON_DIR}/include/python3.13" \
   -DPython3_EXECUTABLE="${PYTHON_DIR}/bin/python3" \
   -DLLDB_ENABLE_LIBEDIT=1 \
   -DLLDB_ENABLE_CURSES=0 \
@@ -81,7 +81,7 @@ time "${NINJA}" lldb
 
 echo "Installing LLDB (stripped) to ${INSTALL_DIR}"
 time "${NINJA}" tools/lldb/install/strip
-cp "${PYTHON_DIR}/lib/libpython3.11.so.1.0" "${INSTALL_DIR}/lib/"
+cp "${PYTHON_DIR}/lib/libpython3.13.so.1.0" "${INSTALL_DIR}/lib/"
 
 echo ""
 echo "=============================="
